@@ -152,7 +152,15 @@ body:not([data-mode=home]) #tools>button:not(#pauseButton){display:none}
 #take.letter{background:linear-gradient(0deg,#0a1b23b8,transparent 25%,transparent 85%,#12314c33)}
 #takeName{position:absolute;bottom:13%;left:7%;color:white;letter-spacing:.12em;font:clamp(17px,1.65cqw,26px) var(--pen);text-shadow:0 1px 5px #163349}
 #take button{background:#19345159}
-.loading{position:absolute;top:50%;width:100%;text-align:center;color:#344752;font:20px var(--pen)}
+.loading{position:absolute;top:50%;transform:translateY(-50%);width:100%;text-align:center;color:#344752;font:20px var(--pen)}
+.loading:after{content:"";display:block;width:148px;height:2px;margin:1em auto 0;background:linear-gradient(90deg,#97563708,#ac5838,#97563708) 0 0/200% 100%;animation:bootShift 1.05s ease infinite alternate}
+@container stage (max-height:385px){
+ body[data-mode=explore] #stage #panel .panelContent:has(#choice){padding:6px 0}
+ body[data-mode=explore] #stage #choice{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ body[data-mode=explore] #stage #choice button{font-size:clamp(14px,2.45cqw,18px);min-height:clamp(34px,13cqh,44px);letter-spacing:.14em}
+ body[data-mode=explore] #stage .panelContent:has(#choice) h2{margin:6px 0;font-size:24px}
+ body[data-mode=explore] #stage #choice+.instructions{margin:4px 0;line-height:1.5}
+}
 body[data-mode=loading] #motion{z-index:17}
 #sub{font:clamp(16px,1.37cqw,22px)/1.8 var(--pen);max-width:90%;white-space:normal;bottom:18cqh}
 #sub span{background:#112736af;padding:.34em .9em;box-decoration-break:clone}
@@ -319,7 +327,9 @@ body[data-cross] #stage #motion button,body[data-cross] #stage #dialog>*{pointer
 body[data-mode=spring] #takeName{background:#1829299c;letter-spacing:.07em;padding:.45em .8em}
 body[data-mode=explore] .routemap{font:clamp(17px,1.42cqw,23px) var(--pen);color:#fff;pointer-events:auto}
 .routemap span{font:12px var(--mono);opacity:.73;letter-spacing:.035em}
-#world.hiddenGame canvas:not(.native){display:none}
+#world>canvas{position:absolute;inset:0}
+.loadingActions{display:flex;gap:1.45em;align-items:center;justify-content:center;margin-top:1em}
+.loadingActions button{font:16px var(--ui);color:#334958;min-height:44px;padding:.3em .6em;border-bottom:1px solid #78533073}
 #stage #panel:has(.atlas){background:#132d3be6}
 #panel .panelContent:has(.atlas){width:min(84cqw,1050px);color:#f9f2dd}
 #panel .panelContent:has(.atlas) h2{margin:.22em 0;font:clamp(25px,3.25cqw,46px) var(--pen)}
@@ -539,7 +549,7 @@ body:not([data-mode]) #tools{display:none}
   retry.onclick=function(){location.replace(location.pathname+'?reload='+Date.now())}
   var slow=setTimeout(function(){trouble('网络较慢，仍在载入…')},9000)
   var core=document.createElement('script')
-  core.src='game-5c3828a06527.js'+(location.search.indexOf('reload=')!==-1?'?t='+Date.now():'')
+  core.src='game-edd18fb561dd.js'+(location.search.indexOf('reload=')!==-1?'?t='+Date.now():'')
   core.onerror=function(){
     clearTimeout(slow)
     trouble('游戏文件下载中断')
